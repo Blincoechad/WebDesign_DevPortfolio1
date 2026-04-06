@@ -1,68 +1,64 @@
-import { injectSpeedInsights } from 'https://cdn.jsdelivr.net/npm/@vercel/speed-insights@latest/dist/index.mjs';
+import { injectSpeedInsights } from "https://cdn.jsdelivr.net/npm/@vercel/speed-insights@latest/dist/index.mjs";
 
 injectSpeedInsights();
 
-//  the mobile hamburger menu 
+//  the mobile hamburger menu
 
-var hamburgerBtn = document.getElementById('hamburger');
-var navMenu = document.getElementById('navLinks');
+var hamburgerBtn = document.getElementById("hamburger");
+var navMenu = document.getElementById("navLinks");
 
 if (hamburgerBtn && navMenu) {
-
-  hamburgerBtn.addEventListener('click', function () {
-    var isOpen = navMenu.classList.toggle('is-open');
-    hamburgerBtn.classList.toggle('is-open', isOpen);
-    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+  hamburgerBtn.addEventListener("click", function () {
+    var isOpen = navMenu.classList.toggle("is-open");
+    hamburgerBtn.classList.toggle("is-open", isOpen);
+    hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
   });
 
   // close menu when a nav link is clicked
-  var navLinks = navMenu.querySelectorAll('.nav-link');
+  var navLinks = navMenu.querySelectorAll(".nav-link");
   for (var i = 0; i < navLinks.length; i++) {
-    navLinks[i].addEventListener('click', function () {
-      navMenu.classList.remove('is-open');
-      hamburgerBtn.classList.remove('is-open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    navLinks[i].addEventListener("click", function () {
+      navMenu.classList.remove("is-open");
+      hamburgerBtn.classList.remove("is-open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
     });
   }
 
   // close menu when clicking outside of it
-  document.addEventListener('click', function (e) {
+  document.addEventListener("click", function (e) {
     var clickedInsideMenu = navMenu.contains(e.target);
     var clickedBtn = hamburgerBtn.contains(e.target);
     if (!clickedInsideMenu && !clickedBtn) {
-      navMenu.classList.remove('is-open');
-      hamburgerBtn.classList.remove('is-open');
-      hamburgerBtn.setAttribute('aria-expanded', 'false');
+      navMenu.classList.remove("is-open");
+      hamburgerBtn.classList.remove("is-open");
+      hamburgerBtn.setAttribute("aria-expanded", "false");
     }
   });
-
 }
 
+// contact form - formspree is whats handling the submissions
 
-     // contact form - formspree is whats handling the submissions
-
-var contactForm = document.getElementById('contactForm');
-var successMsg = document.getElementById('formSuccess');
-var errorMsg = document.getElementById('formError');
+var contactForm = document.getElementById("contactForm");
+var successMsg = document.getElementById("formSuccess");
+var errorMsg = document.getElementById("formError");
 
 if (contactForm) {
-
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
   function showFieldError(fieldId, message) {
     var field = document.getElementById(fieldId);
-    var errorSpan = document.getElementById(fieldId + '-error');
-    if (field) field.classList.add('error');
+    var errorSpan = document.getElementById(fieldId + "-error");
+    if (field) field.classList.add("error");
     if (errorSpan) errorSpan.textContent = message;
   }
 
   function clearFieldError(fieldId) {
     var field = document.getElementById(fieldId);
-    var errorSpan = document.getElementById(fieldId + '-error');
-    if (field) field.classList.remove('error');
-    if (errorSpan) errorSpan.textContent = '';
+    var errorSpan = document.getElementById(fieldId + "-error");
+    if (field) field.classList.remove("error");
+    if (errorSpan) errorSpan.textContent = "";
   }
 
   // show error on blur if field is empty
@@ -78,25 +74,25 @@ if (contactForm) {
   //   }
   // });
 
-  emailField.addEventListener('blur', function () {
+  emailField.addEventListener("blur", function () {
     if (!emailField.value.trim()) {
-      showFieldError('email', 'This field is required.');
+      showFieldError("email", "This field is required.");
     } else if (!isValidEmail(emailField.value.trim())) {
-      showFieldError('email', 'Please enter a valid email address.');
+      showFieldError("email", "Please enter a valid email address.");
     } else {
-      clearFieldError('email');
+      clearFieldError("email");
     }
   });
 
-  messageField.addEventListener('blur', function () {
+  messageField.addEventListener("blur", function () {
     if (!messageField.value.trim()) {
-      showFieldError('message', 'This field is required.');
+      showFieldError("message", "This field is required.");
     } else {
-      clearFieldError('message');
+      clearFieldError("message");
     }
   });
 
-          // clear error while user is typing
+  // clear error while user is typing
   // nameField.addEventListener('input', function () {
   //   if (nameField.value.trim()) clearFieldError('name');
   // });
@@ -109,58 +105,58 @@ if (contactForm) {
   //   if (messageField.value.trim()) clearFieldError('message');
   // });
 
-            // handle form submission
-  contactForm.addEventListener('submit', function (e) {
+  // handle form submission
+  contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
     var isValid = true;
 
     if (errorMsg) {
       errorMsg.hidden = true;
-      errorMsg.textContent = '';
+      errorMsg.textContent = "";
     }
 
-    clearFieldError('name');
-    clearFieldError('email');
-    clearFieldError('message');
+    clearFieldError("name");
+    clearFieldError("email");
+    clearFieldError("message");
 
     var nameVal = nameField.value.trim();
     var emailVal = emailField.value.trim();
     var messageVal = messageField.value.trim();
 
     if (!nameVal) {
-      showFieldError('name', 'Please enter your full name.');
+      showFieldError("name", "Please enter your full name.");
       isValid = false;
     }
 
     if (!emailVal) {
-      showFieldError('email', 'Please enter your email.');
+      showFieldError("email", "Please enter your email.");
       isValid = false;
     } else if (!isValidEmail(emailVal)) {
-      showFieldError('email', 'Please enter a valid email.');
+      showFieldError("email", "Please enter a valid email.");
       isValid = false;
     }
 
     if (!messageVal) {
-      showFieldError('message', 'Please enter a message.');
+      showFieldError("message", "Please enter a message.");
       isValid = false;
     }
 
     if (!isValid) {
       if (errorMsg) {
-        errorMsg.textContent = 'Please fill out the required fields marked with a red asterisk.';
+        errorMsg.textContent =
+          "Please fill out the required fields marked with a red asterisk.";
         errorMsg.hidden = false;
       }
       return;
     }
 
     // send form data to formspree
-    fetch('https://formspree.io/f/mnjoagqd', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(contactForm)
-    })
-    .then(function (response) {
+    fetch("https://formspree.io/f/mnjoagqd", {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new FormData(contactForm),
+    }).then(function (response) {
       if (response.ok) {
         contactForm.reset();
         if (successMsg) {
@@ -172,27 +168,24 @@ if (contactForm) {
         }
       } else {
         if (errorMsg) {
-          errorMsg.textContent = 'Something went wrong. Please try again.';
+          errorMsg.textContent = "Something went wrong. Please try again.";
           errorMsg.hidden = false;
         }
       }
     });
-
   });
-
 }
-
 
 // image slider on about page
 
-var sliders = document.querySelectorAll('.image-slider');
+var sliders = document.querySelectorAll(".image-slider");
 
 for (var s = 0; s < sliders.length; s++) {
   var slider = sliders[s];
-  var track = slider.querySelector('.slider-track');
-  var slides = slider.querySelectorAll('.slide');
-  var prevBtn = slider.querySelector('.slider-btn.prev');
-  var nextBtn = slider.querySelector('.slider-btn.next');
+  var track = slider.querySelector(".slider-track");
+  var slides = slider.querySelectorAll(".slide");
+  var prevBtn = slider.querySelector(".slider-btn.prev");
+  var nextBtn = slider.querySelector(".slider-btn.next");
 
   if (!track || !slides.length) continue;
 
@@ -202,24 +195,24 @@ for (var s = 0; s < sliders.length; s++) {
     var timer = null;
 
     function update() {
-      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      track.style.transform = "translateX(" + -index * 100 + "%)";
       for (var i = 0; i < slides.length; i++) {
-        slides[i].setAttribute('aria-hidden', i !== index);
+        slides[i].setAttribute("aria-hidden", i !== index);
       }
     }
-      // I made a function that auto plays the slider with my certifacates and 
-      // set a time interval for how fast it will go through the images
+    // I made a function that auto plays the slider with my certifacates and
+    // set a time interval for how fast it will go through the images
     function startAutoPlay() {
       stopAutoPlay();
       timer = setInterval(function () {
-        // used the modulo operator to get the remainder, which is 1, and 
+        // used the modulo operator to get the remainder, which is 1, and
         // causes a never ending loop
         index = (index + 1) % slides.length;
         update();
       }, 2500);
     }
-      // this is an extra function i added that causes the slider to stop
-      // moving when user hovers over image
+    // this is an extra function i added that causes the slider to stop
+    // moving when user hovers over image
     function stopAutoPlay() {
       if (timer) {
         clearInterval(timer);
@@ -228,7 +221,7 @@ for (var s = 0; s < sliders.length; s++) {
     }
 
     if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
+      prevBtn.addEventListener("click", function () {
         index = (index - 1 + slides.length) % slides.length;
         update();
         startAutoPlay();
@@ -236,17 +229,17 @@ for (var s = 0; s < sliders.length; s++) {
     }
 
     if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
+      nextBtn.addEventListener("click", function () {
         index = (index + 1) % slides.length;
         update();
         startAutoPlay();
       });
     }
 
-      // this code causes the images to stop/contine when mouse moves on top
-      // of them then when it moves away
-    slider.addEventListener('mouseenter', stopAutoPlay);
-    slider.addEventListener('mouseleave', startAutoPlay);
+    // this code causes the images to stop/contine when mouse moves on top
+    // of them then when it moves away
+    slider.addEventListener("mouseenter", stopAutoPlay);
+    slider.addEventListener("mouseleave", startAutoPlay);
 
     update();
     startAutoPlay();
@@ -255,53 +248,53 @@ for (var s = 0; s < sliders.length; s++) {
   setupSlider(track, slides, prevBtn, nextBtn, slider);
 }
 
-
 // the gallery lighthouse effect on my images thought site
 
-var galleryImages = document.querySelectorAll('.gallery-grid img, .gallery-grid video, .card img, .redesign-preview img');
+var galleryImages = document.querySelectorAll(
+  ".gallery-grid img, .gallery-grid video, .card img, .redesign-preview img",
+);
 
 if (galleryImages.length > 0) {
-
   // the lightbox elements
-  var overlay = document.createElement('div');
-  overlay.className = 'lightbox-overlay';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Image viewer');
+  var overlay = document.createElement("div");
+  overlay.className = "lightbox-overlay";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-label", "Image viewer");
 
-  var lightboxContent = document.createElement('div');
-  lightboxContent.className = 'lightbox-content';
+  var lightboxContent = document.createElement("div");
+  lightboxContent.className = "lightbox-content";
 
-  var closeBtn = document.createElement('button');
-  closeBtn.type = 'button';
-  closeBtn.className = 'lightbox-close';
-  closeBtn.setAttribute('aria-label', 'Close image viewer');
-  closeBtn.textContent = '×';
+  var closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "lightbox-close";
+  closeBtn.setAttribute("aria-label", "Close image viewer");
+  closeBtn.textContent = "×";
 
-  var largeImage = document.createElement('img');
-  largeImage.alt = '';
+  var largeImage = document.createElement("img");
+  largeImage.alt = "";
 
-  var largeVideo = document.createElement('video');
+  var largeVideo = document.createElement("video");
   largeVideo.loop = true;
   largeVideo.playsInline = true;
   largeVideo.controls = true;
-  largeVideo.style.display = 'none';
-   // makes the sound play automatically when it gets opened
+  largeVideo.style.display = "none";
+  // makes the sound play automatically when it gets opened
   largeVideo.muted = false;
-    // volume was opening @ 100% so this line makes it open at 50% 
-  largeVideo.volume = .5;
+  // volume was opening @ 100% so this line makes it open at 50%
+  largeVideo.volume = 0.5;
 
-  var splitContainer = document.createElement('div');
-  splitContainer.className = 'lightbox-split';
-  splitContainer.style.display = 'none';
+  var splitContainer = document.createElement("div");
+  splitContainer.className = "lightbox-split";
+  splitContainer.style.display = "none";
 
-  var splitImageA = document.createElement('img');
-  var splitImageB = document.createElement('img');
+  var splitImageA = document.createElement("img");
+  var splitImageB = document.createElement("img");
   splitContainer.appendChild(splitImageA);
   splitContainer.appendChild(splitImageB);
 
-  var captionElem = document.createElement('p');
-  captionElem.className = 'lightbox-caption';
+  var captionElem = document.createElement("p");
+  captionElem.className = "lightbox-caption";
 
   lightboxContent.appendChild(closeBtn);
   lightboxContent.appendChild(largeImage);
@@ -313,91 +306,91 @@ if (galleryImages.length > 0) {
 
   function openLightbox(src, alt, caption) {
     largeImage.src = src;
-    largeImage.alt = alt || '';
-    largeImage.style.display = '';
-    largeVideo.style.display = 'none';
+    largeImage.alt = alt || "";
+    largeImage.style.display = "";
+    largeVideo.style.display = "none";
     largeVideo.pause();
-    splitContainer.style.display = 'none';
-    captionElem.textContent = caption || '';
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+    splitContainer.style.display = "none";
+    captionElem.textContent = caption || "";
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
     closeBtn.focus();
   }
 
   function openVideoLightbox(src, caption) {
     largeVideo.src = src;
-    largeVideo.style.display = '';
+    largeVideo.style.display = "";
     largeVideo.load();
     largeVideo.play();
-    largeImage.style.display = 'none';
-    largeImage.src = '';
-    splitContainer.style.display = 'none';
-    captionElem.textContent = caption || '';
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+    largeImage.style.display = "none";
+    largeImage.src = "";
+    splitContainer.style.display = "none";
+    captionElem.textContent = caption || "";
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
     closeBtn.focus();
   }
 
-  function openSplitLightbox(srcA, srcB, caption) {
+  function openSplitLightbox(srcA, srcB, altA, altB, caption) {
     splitImageA.src = srcA;
     splitImageB.src = srcB;
-    splitImageA.alt = 'Before image';
-    splitImageB.alt = 'After image';
-    largeImage.src = '';
-    largeImage.style.display = 'none';
-    largeVideo.style.display = 'none';
+    splitImageA.alt = altA || "Before image";
+    splitImageB.alt = altB || "After image";
+    largeImage.src = "";
+    largeImage.style.display = "none";
+    largeVideo.style.display = "none";
     largeVideo.pause();
-    splitContainer.style.display = 'flex';
-    captionElem.textContent = caption || '';
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+    splitContainer.style.display = "flex";
+    captionElem.textContent = caption || "";
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
     closeBtn.focus();
   }
 
   function closeLightbox() {
-    overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-    largeImage.src = '';
+    overlay.classList.remove("is-open");
+    document.body.style.overflow = "";
+    largeImage.src = "";
     largeVideo.pause();
-     // starts the video with sound
+    // starts the video with sound
     largeVideo.muted = true;
-    largeVideo.src = '';
-    splitImageA.src = '';
-    splitImageB.src = '';
+    largeVideo.src = "";
+    splitImageA.src = "";
+    splitImageB.src = "";
   }
 
   // add click events to each gallery image
   for (var i = 0; i < galleryImages.length; i++) {
     var el = galleryImages[i];
-    var splitImageParent = el.closest('.split-image');
-    var figure = el.closest('figure');
-    var caption = '';
+    var splitImageParent = el.closest(".split-image");
+    var figure = el.closest("figure");
+    var caption = "";
 
-    if (figure && figure.querySelector('figcaption')) {
-      caption = figure.querySelector('figcaption').textContent;
+    if (figure && figure.querySelector("figcaption")) {
+      caption = figure.querySelector("figcaption").textContent;
     }
 
-    el.setAttribute('tabindex', '0');
-    el.style.cursor = 'pointer';
+    el.setAttribute("tabindex", "0");
+    el.style.cursor = "pointer";
 
     // split image handling
     if (splitImageParent) {
-      el.addEventListener('click', function (e) {
+      el.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
-        var parentFigure = this.closest('figure');
-        var imgs = parentFigure.querySelectorAll('.split-image__item img');
+        var parentFigure = this.closest("figure");
+        var imgs = parentFigure.querySelectorAll(".split-image__item img");
         if (imgs.length >= 2) {
           openSplitLightbox(imgs[0].src, imgs[1].src, caption);
         }
       });
 
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           e.stopPropagation();
-          var parentFigure = this.closest('figure');
-          var imgs = parentFigure.querySelectorAll('.split-image__item img');
+          var parentFigure = this.closest("figure");
+          var imgs = parentFigure.querySelectorAll(".split-image__item img");
           if (imgs.length >= 2) {
             openSplitLightbox(imgs[0].src, imgs[1].src, caption);
           }
@@ -407,16 +400,20 @@ if (galleryImages.length > 0) {
     }
 
     // video handling
-    if (el.tagName === 'VIDEO') {
-      el.addEventListener('click', function () {
-        var src = this.querySelector('source') ? this.querySelector('source').src : this.src;
+    if (el.tagName === "VIDEO") {
+      el.addEventListener("click", function () {
+        var src = this.querySelector("source")
+          ? this.querySelector("source").src
+          : this.src;
         openVideoLightbox(src, caption);
       });
 
-      el.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          var src = this.querySelector('source') ? this.querySelector('source').src : this.src;
+          var src = this.querySelector("source")
+            ? this.querySelector("source").src
+            : this.src;
           openVideoLightbox(src, caption);
         }
       });
@@ -424,12 +421,12 @@ if (galleryImages.length > 0) {
     }
 
     // regular image handling
-    el.addEventListener('click', function () {
+    el.addEventListener("click", function () {
       openLightbox(this.src, this.alt, caption);
     });
 
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         openLightbox(this.src, this.alt, caption);
       }
@@ -437,20 +434,19 @@ if (galleryImages.length > 0) {
   }
 
   // close lightbox on button click
-  closeBtn.addEventListener('click', closeLightbox);
+  closeBtn.addEventListener("click", closeLightbox);
 
   // close lightbox when clicking the dark background
-  overlay.addEventListener('click', function (e) {
+  overlay.addEventListener("click", function (e) {
     if (e.target === overlay) {
       closeLightbox();
     }
   });
 
   // close lightbox with escape key
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && overlay.classList.contains("is-open")) {
       closeLightbox();
     }
   });
-
 }
