@@ -62,17 +62,17 @@ if (contactForm) {
   }
 
   // show error on blur if field is empty
-  // var nameField = document.getElementById('name');
-  // var emailField = document.getElementById('email');
-  // var messageField = document.getElementById('message');
+  var nameField = document.getElementById("name");
+  var emailField = document.getElementById("email");
+  var messageField = document.getElementById("message");
 
-  // nameField.addEventListener('blur', function () {
-  //   if (!nameField.value.trim()) {
-  //     showFieldError('name', 'This field is required.');
-  //   } else {
-  //     clearFieldError('name');
-  //   }
-  // });
+  nameField.addEventListener("blur", function () {
+    if (!nameField.value.trim()) {
+      showFieldError("name", "This field is required.");
+    } else {
+      clearFieldError("name");
+    }
+  });
 
   emailField.addEventListener("blur", function () {
     if (!emailField.value.trim()) {
@@ -93,17 +93,17 @@ if (contactForm) {
   });
 
   // clear error while user is typing
-  // nameField.addEventListener('input', function () {
-  //   if (nameField.value.trim()) clearFieldError('name');
-  // });
+  nameField.addEventListener("input", function () {
+    if (nameField.value.trim()) clearFieldError("name");
+  });
 
-  // emailField.addEventListener('input', function () {
-  //   if (emailField.value.trim()) clearFieldError('email');
-  // });
+  emailField.addEventListener("input", function () {
+    if (emailField.value.trim()) clearFieldError("email");
+  });
 
-  // messageField.addEventListener('input', function () {
-  //   if (messageField.value.trim()) clearFieldError('message');
-  // });
+  messageField.addEventListener("input", function () {
+    if (messageField.value.trim()) clearFieldError("message");
+  });
 
   // handle form submission
   contactForm.addEventListener("submit", function (e) {
@@ -288,10 +288,10 @@ if (galleryImages.length > 0) {
   splitContainer.className = "lightbox-split";
   splitContainer.style.display = "none";
 
-var splitImageA = document.createElement('img');
-splitImageA.alt = 'Before image';
-var splitImageB = document.createElement('img');
-splitImageB.alt = 'After image';
+  var splitImageA = document.createElement("img");
+  splitImageA.alt = "Before image";
+  var splitImageB = document.createElement("img");
+  splitImageB.alt = "After image";
   splitContainer.appendChild(splitImageA);
   splitContainer.appendChild(splitImageB);
 
