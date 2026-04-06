@@ -288,8 +288,10 @@ if (galleryImages.length > 0) {
   splitContainer.className = "lightbox-split";
   splitContainer.style.display = "none";
 
-  var splitImageA = document.createElement("img");
-  var splitImageB = document.createElement("img");
+var splitImageA = document.createElement('img');
+splitImageA.alt = 'Before image';
+var splitImageB = document.createElement('img');
+splitImageB.alt = 'After image';
   splitContainer.appendChild(splitImageA);
   splitContainer.appendChild(splitImageB);
 
