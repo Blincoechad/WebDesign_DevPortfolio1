@@ -105,7 +105,7 @@ if (contactForm) {
     if (messageField.value.trim()) clearFieldError("message");
   });
 
-  // handle form submission
+  // handle form submission validation
   contactForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -401,7 +401,7 @@ if (galleryImages.length > 0) {
       continue;
     }
 
-    // video handling
+    // video handling 
     if (el.tagName === "VIDEO") {
       el.addEventListener("click", function () {
         var src = this.querySelector("source")
