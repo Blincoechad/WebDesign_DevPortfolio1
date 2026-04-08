@@ -251,7 +251,7 @@ for (var s = 0; s < sliders.length; s++) {
 // the gallery lighthouse effect on my images thought site
 
 var galleryImages = document.querySelectorAll(
-  ".gallery-grid img, .gallery-grid video, .card img, .redesign-preview img",
+  ".gallery-grid img, .gallery-grid video, .card img, .redesign-preview img, .split-image img",
 );
 
 if (galleryImages.length > 0) {
@@ -401,7 +401,7 @@ if (galleryImages.length > 0) {
       continue;
     }
 
-    // video handling 
+    // video handling
     if (el.tagName === "VIDEO") {
       el.addEventListener("click", function () {
         var src = this.querySelector("source")
