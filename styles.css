@@ -383,6 +383,13 @@ li {
 .card p {
   color: var(--dark);
 }
+.home-cards-subtitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family:'Times New Roman', Times, serif;
+  font-size: .8rem;
+}
 .meImg {
   margin-top: 2rem;
   border-radius: 10px;
